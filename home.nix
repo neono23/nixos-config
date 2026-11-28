@@ -109,6 +109,7 @@
     loupe
     btop
     xarchiver
+    r2modman
     (ani-cli.overrideAttrs (old: {
       version = "latest";
       src = pkgs.fetchFromGitHub {
@@ -127,6 +128,7 @@
       torchinfo
       ipykernel
       notebook
+      imageio
      ]))
   ];
 

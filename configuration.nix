@@ -88,6 +88,10 @@
   };
 
   services.flatpak.enable = true;
+  programs.appimage = {
+  	enable = true;
+  	binfmt = true;
+  };
   
   programs.fish.enable = true;
   users.users."stefan" = {
@@ -129,6 +133,7 @@
     dotnet-sdk_10
     p7zip
     unzip
+    zip
     gcc
     ninja
     dbeaver-bin
@@ -173,6 +178,11 @@
   libpng
   libjpeg
   harfbuzz
+  vulkan-loader
+  libglvnd
+  wayland
+  alsa-lib
+  udev
   ];
 
   programs.steam = {
@@ -183,11 +193,11 @@
 
   programs.xfconf.enable = true;
 
-  virtualisation.virtualbox.host = {
-  	enable = true;
-	enableExtensionPack = true;
-  };
-  users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
+  #virtualisation.virtualbox.host = {
+  #	enable = true;
+  #	enableExtensionPack = true;
+  #};
+  #users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
   
   system.stateVersion = "26.05";
 
