@@ -19,6 +19,27 @@
     libXcursor
     freetype
     fontconfig
+    libICE
+    libSM
+    openssl
+    curl
+    fontconfig.lib 
+    libGL
+    libxkbcommon 
+    libXfixes
+    libXinerama
+    libXcomposite
+    libxcb
+    libffi
+    expat
+    libpng
+    libjpeg
+    harfbuzz
+    vulkan-loader
+    libglvnd
+    wayland
+    alsa-lib
+    udev
   ];
   environment.systemPackages = with pkgs; [ usbutils ];
 }

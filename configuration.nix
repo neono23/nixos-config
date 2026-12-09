@@ -1,5 +1,9 @@
 { config, lib, pkgs, inputs, ... }:
 
+let
+	unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+
 {
   imports =
     [
@@ -14,8 +18,10 @@
 
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
 
   nix.gc = {
@@ -143,47 +149,10 @@
     gdb
     unrar
     unixodbc
-    claude-code  
-  ]++ (let unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}; in [
-  unstable.nodejs_26
-  unstable.typescript
-  ]);
-
-  programs.nix-ld.enable = true;
-
-  programs.nix-ld.libraries = with pkgs; [
-  libICE
-  libSM
-  stdenv.cc.cc
-  zlib
-  openssl
-  icu
-  curl
-  fontconfig.lib
-  freetype
-  libGL
-  libxkbcommon
-  libX11
-  libXcursor
-  libXext
-  libXrandr
-  libXi
-  libXrender
-  libXfixes
-  libXinerama
-  libXcomposite
-  libxcb
-  libffi
-  expat
-  libpng
-  libjpeg
-  harfbuzz
-  vulkan-loader
-  libglvnd
-  wayland
-  alsa-lib
-  udev
-  ];
+    claude-code
+    unstable.nodejs_26
+    unstable.typescript 
+   ];
 
   programs.steam = {
   enable = true;

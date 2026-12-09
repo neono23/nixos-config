@@ -1,5 +1,9 @@
 {config, pkgs, inputs, ...}:
 
+let
+  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+
 {
   home.username = "stefan";
   home.homeDirectory = "/home/stefan";
@@ -97,7 +101,7 @@
     proton-vpn
     fastfetch
     jetbrains-toolbox
-    vesktop
+    unstable.vesktop
     vscodium
     lutris
     pciutils
@@ -110,6 +114,11 @@
     btop
     xarchiver
     r2modman
+    flutter
+    android-studio
+    android-tools
+    jdk17
+    unstable.heroic 
     (ani-cli.overrideAttrs (old: {
       version = "latest";
       src = pkgs.fetchFromGitHub {
@@ -129,6 +138,7 @@
       ipykernel
       notebook
       imageio
+      uv
      ]))
   ];
 
