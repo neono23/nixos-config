@@ -13,7 +13,7 @@ in
       ./fonts.nix
       ./nvidia.nix
       ./terminalcmd.nix
-      ./dns.nix
+      #./dns.nix
     ];
 
   boot.loader.efi.canTouchEfiVariables = false;
@@ -67,7 +67,7 @@ in
 
   services.xserver.enable = true;
 
-  #services.desktopManager.plasma6.enable = true;
+  services.desktopManager.plasma6.enable = true;
   services.displayManager.sddm.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;

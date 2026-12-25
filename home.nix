@@ -1,7 +1,10 @@
 {config, pkgs, inputs, ...}:
 
 let
-  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
 in
 
 {
@@ -103,7 +106,7 @@ in
     jetbrains-toolbox
     unstable.vesktop
     vscodium
-    lutris
+    unstable.lutris
     pciutils
     prismlauncher
     ffmpegthumbnailer
@@ -118,7 +121,8 @@ in
     android-studio
     android-tools
     jdk17
-    unstable.heroic 
+    unstable.heroic
+    unstable.opencode
     (ani-cli.overrideAttrs (old: {
       version = "latest";
       src = pkgs.fetchFromGitHub {
