@@ -67,7 +67,7 @@ in
 
   services.xserver.enable = true;
 
-  services.desktopManager.plasma6.enable = true;
+  #services.desktopManager.plasma6.enable = true;
   services.displayManager.sddm.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
